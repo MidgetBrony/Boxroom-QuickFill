@@ -11,7 +11,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(BoxroomQuickFill.Core), "BOXROOM Quick Fill", "1.1.0", "Rusty")]
+[assembly: MelonInfo(typeof(BoxroomQuickFill.Core), "BOXROOM Quick Fill", "1.1.1", "Rusty")]
 [assembly: MelonGame("NestedLoop", "BOXROOM")]
 [assembly: MelonAdditionalDependencies("ModsPanel")]
 
@@ -70,7 +70,6 @@ namespace BoxroomQuickFill
             enabled = preferences.CreateEntry("Enabled", true, "Enable the O shortcut");
 
             RegisterSettings();
-            LoggerInstance.Msg("Ready. Look at a shelf and press O to fill empty slots A-Z.");
         }
 
         public override void OnUpdate()
@@ -128,7 +127,6 @@ namespace BoxroomQuickFill
             if (placed > 0)
             {
                 ModsUi.ShowToast($"Quick Fill added {placed} {(placed == 1 ? "item" : "items")} A-Z ({choice}).", 5f);
-                LoggerInstance.Msg($"Filled {container.name}: placed {placed} of {candidates.Count} available items ({choice}).");
             }
             else if (candidates.Count == 0)
             {
